@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkillHive Properties — All Properties</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --surface: #f8fafc;
+      --text: #111827;
+      --muted: #6b7280;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all .6s cubic-bezier(.4, 0, .2, 1);
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .glass {
+      background: rgba(255, 255, 255, .75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    #mobile-menu.open {
+      max-height: 300px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+<!-- ========= NAVBAR ========= -->
+<header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="index.html" class="text-2xl font-bold tracking-tight text-slate-900">SkillHive Properties</a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html" class="hover:text-indigo-600 transition">Home</a>
+        <a href="propertiesoverview.html" class="hover:text-indigo-600 transition">Properties</a>
+        <a href="about.html" class="hover:text-indigo-600 transition">About</a>
+        <a href="about.html#contact" class="hover:text-indigo-600 transition">Contact</a>
+<a href="propertiesoverview.html" class="px-5 py-2 rounded-full bg-indigo-600 text-white text-sm hover:bg-indigo-700 transition">Get Started</a></nav>
+      <button id="nav-toggle" class="md:hidden p-2 focus:outline-none" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden overflow-hidden transition-all duration-300 max-h-0">
+      <nav class="flex flex-col gap-4 pb-6 text-base font-medium">
+        <a href="index.html" class="hover:text-indigo-600" onclick="closeMobileNav()">Home</a>
+        <a href="propertiesoverview.html" class="hover:text-indigo-600" onclick="closeMobileNav()">Properties</a>
+        <a href="about.html" class="hover:text-indigo-600" onclick="closeMobileNav()">About</a>
+        <a href="about.html#contact" class="hover:text-indigo-600" onclick="closeMobileNav()">Contact</a>
+        <a href="propertiesoverview.html" class="mt-2 px-5 py-2 rounded-full bg-indigo-600 text-white text-sm hover:bg-indigo-700" onclick="closeMobileNav()">Get Started</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- ========= HERO ========= -->
+<section class="relative h-[62vh] flex items-center justify-center overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" class="absolute inset-0 w-full h-full object-cover" alt="">
+  <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+  <div class="relative z-10 text-center px-6 max-w-4xl">
+    <h1 class="text-white text-5xl md:text-7xl font-extrabold tracking-tight mb-4 fade-up">All Properties</h1>
+    <p class="text-white/80 mb-8 text-lg md:text-xl fade-up delay-100">Browse every luxury home, condo & townhouse in our curated collection.</p>
+    <form class="glass rounded-2xl p-4 grid grid-cols-1 md:grid-cols-4 gap-3 shadow-2xl fade-up delay-200">
+      <input type="text" placeholder="City, Address, ZIP" class="col-span-2 px-4 py-3 rounded-xl border-0 focus:ring-2 focus:ring-indigo-400 outline-none">
+      <select class="px-4 py-3 rounded-xl border-0 focus:ring-2 focus:ring-indigo-400 outline-none">
+        <option>Property type</option>
+        <option>House</option>
+        <option>Apartment</option>
+        <option>Condo</option>
+        <option>Townhouse</option>
+      </select>
+      <button class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Search</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========= PROPERTIES GRID (18 items) ========= -->
+<section id="listings" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <h2 class="text-3xl font-bold mb-10 fade-up">Every Listing</h2>
+    <div id="propertyGrid" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ========= BLOG STRIP ========= -->
+<section id="blog" class="py-24 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold mb-10 fade-up">Latest insights</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <article class="group cursor-pointer fade-up">
+        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=60" class="rounded-2xl mb-4 group-hover:scale-105 transition">
+        <h3 class="text-lg font-semibold mb-2">Top 5 neighborhoods for young professionals</h3>
+        <p class="text-sm text-slate-500">June 12, 2025 · 3 min read</p>
+      </article>
+      <article class="group cursor-pointer fade-up">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=60" class="rounded-2xl mb-4 group-hover:scale-105 transition">
+        <h3 class="text-lg font-semibold mb-2">Is 2025 the right time to buy?</h3>
+        <p class="text-sm text-slate-500">June 8, 2025 · 5 min read</p>
+      </article>
+      <article class="group cursor-pointer fade-up">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60" class="rounded-2xl mb-4 group-hover:scale-105 transition">
+        <h3 class="text-lg font-semibold mb-2">Renovations that actually add value</h3>
+        <p class="text-sm text-slate-500">May 30, 2025 · 4 min read</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========= FAQ ========= -->
+<section class="py-24 bg-white">
+  <div class="max-w-3xl mx-auto px-6 lg:px-8">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 fade-up">Your questions answered</h2>
+    <div id="faq" class="space-y-4">
+      <div class="bg-slate-50 rounded-2xl shadow-sm fade-up">
+        <button type="button" class="w-full flex justify-between items-center p-6 text-left font-semibold" aria-expanded="false" onclick="toggleAccordion(this)">
+          What services does your agency provide?
+          <svg class="w-5 h-5 transform transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="px-6 pb-6 hidden">We offer buying, selling, and renting for residential & commercial properties, plus legal and mortgage guidance.</div>
+      </div>
+      <div class="bg-slate-50 rounded-2xl shadow-sm fade-up">
+        <button type="button" class="w-full flex justify-between items-center p-6 text-left font-semibold" aria-expanded="false" onclick="toggleAccordion(this)">
+          How do you determine the value of a property?
+          <svg class="w-5 h-5 transform transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="px-6 pb-6 hidden">We combine recent comparable sales, current market trends, and professional appraisal tools.</div>
+      </div>
+      <div class="bg-slate-50 rounded-2xl shadow-sm fade-up">
+        <button type="button" class="w-full flex justify-between items-center p-6 text-left font-semibold" aria-expanded="false" onclick="toggleAccordion(this)">
+          What areas do you specialize in?
+          <svg class="w-5 h-5 transform transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div class="px-6 pb-6 hidden">We focus on downtown luxury condos, family suburbs, and waterfront properties across the metro area.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========= CONTACT ========= -->
+<section id="contact" class="py-24 bg-slate-50">
+  <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4 fade-up">Get in touch</h2>
+    <p class="mb-8 text-slate-600 fade-up delay-100">We’d love to hear from you. Reach out anytime.</p>
+    <form class="grid gap-4 md:grid-cols-2 fade-up delay-200">
+      <input type="text" placeholder="Name" class="px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-400 outline-none">
+      <input type="email" placeholder="Email" class="px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-400 outline-none">
+      <textarea rows="5" placeholder="Message" class="md:col-span-2 px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-indigo-400 outline-none"></textarea>
+      <button type="submit" class="md:col-span-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ========= FOOTER ========= -->
+<footer class="bg-slate-900 text-slate-300 py-12">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+    <div>
+      <h3 class="text-white font-semibold mb-3">SkillHive Properties</h3>
+      <p class="text-sm">Your trusted partner for modern living.</p>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-2">Quick Links</h4>
+      <ul class="space-y-1 text-sm">
+        <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+        <li><a href="propertiesoverview.html" class="hover:text-white transition">Properties</a></li>
+        <li><a href="about.html" class="hover:text-white transition">About</a></li>
+        <li><a href="about.html#contact" class="hover:text-white transition">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-2">Contact</h4>
+      <ul class="space-y-1 text-sm">
+        <li>hello@skillhiveproperties.com</li>
+        <li>+254 705 223 888</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-white font-semibold mb-2">Follow</h4>
+      <div class="flex gap-4">
+        <a href="https://twitter.com/skillhiveproperties" target="_blank" class="hover:text-indigo-400 transition">Tw</a>
+        <a href="https://linkedin.com/company/skillhiveproperties" target="_blank" class="hover:text-indigo-400 transition">In</a>
+        <a href="https://instagram.com/skillhiveproperties" target="_blank" class="hover:text-indigo-400 transition">Ig</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-slate-800 mt-8 pt-6 text-center text-xs">
+    © 2025 SkillHive Properties.
+  </div>
+</footer>
+
+<!-- ========= CHATBOT ========= -->
+<script async type="module" src="https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js"></script>
+<zapier-interfaces-chatbot-embed is-popup="true" chatbot-id="cmg2ebl23000jv166byi7imt7"></zapier-interfaces-chatbot-embed>
+
+<script>
+  /* -------- mobile nav -------- */
+  const btn   = document.getElementById('nav-toggle');
+  const panel = document.getElementById('mobile-menu');
+  const hamb  = document.getElementById('hamburger-icon');
+  const close = document.getElementById('close-icon');
+
+  function toggleMobileNav() {
+    const open = panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    hamb.classList.toggle('hidden');
+    close.classList.toggle('hidden');
+  }
+  function closeMobileNav() {
+    panel.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    hamb.classList.remove('hidden');
+    close.classList.add('hidden');
+  }
+  btn.addEventListener('click', toggleMobileNav);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('header')) closeMobileNav();
+  });
+
+  /* -------- listings (18 items) -------- */
+  const properties = [
+    {id:1, title:"Minimal Loft Downtown",  price:380000, beds:2, baths:2, sqft:1200, img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=60"},
+    {id:2, title:"Suburban Family House",  price:520000, beds:4, baths:3, sqft:2100, img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60"},
+    {id:3, title:"Luxury Waterfront Condo",price:890000, beds:3, baths:2, sqft:1800, img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=60"},
+    {id:4, title:"Cozy Studio",            price:185000, beds:1, baths:1, sqft: 550, img:"https://images.unsplash.com/photo-1593696140826-c58b021acf8b?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:5, title:"Penthouse Panorama",     price:1200000, beds:3, baths:3, sqft:2500, img:"https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:6, title:"Modern Townhouse",       price:640000, beds:3, baths:2, sqft:1600, img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=60"},
+    {id:7, title:"Scandinavian Loft",      price:445000, beds:2, baths:2, sqft:1350, img:"https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=60"},
+    {id:8, title:"Beachfront Villa",       price:1250000, beds:4, baths:4, sqft:3200, img:"https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=60"},
+    {id:9, title:"Urban Studio",           price:210000, beds:1, baths:1, sqft: 480, img:"https://images.unsplash.com/photo-1598714805247-5dd440d87124?q=80&w=435&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:10, title:"Family Estate",         price:890000, beds:5, baths:3, sqft:2800, img:"https://images.unsplash.com/photo-1516156008625-3a9d6067fab5?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:11, title:"Mountain Cabin",        price:550000, beds:3, baths:2, sqft:1800, img:"https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=60"},
+    {id:12, title:"City Penthouse",        price:1450000, beds:3, baths:3, sqft:2650, img:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=60"},
+    {id:13, title:"Historic Townhouse",    price:720000, beds:3, baths:2, sqft:1900, img:"https://images.unsplash.com/photo-1588012886079-baef0ac45fbd?q=80&w=867&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:14, title:"Riverside Loft",        price:510000, beds:2, baths:2, sqft:1400, img:"https://plus.unsplash.com/premium_photo-1670360414483-64e6d9ba9038?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:15, title:"Eco-Friendly House",    price:680000, beds:4, baths:3, sqft:2200, img:"https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:16, title:"Artist Loft",           price:395000, beds:2, baths:1, sqft:1100, img:"https://plus.unsplash.com/premium_photo-1679860703713-9c9f5428f652?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:17, title:"Golf Estate Home",      price:980000, beds:4, baths:3, sqft:2600, img:"https://images.unsplash.com/photo-1560184897-ae75f418493e?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"},
+    {id:18, title:"Downtown Condo",        price:460000, beds:2, baths:2, sqft:1250, img:"https://images.unsplash.com/photo-1505873242700-f289a29e1e0f?q=80&w=876&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"}
+  ];
+  function renderListings(arr){
+    const grid = document.getElementById('propertyGrid');
+    grid.innerHTML = arr.map(p=>`
+      <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition overflow-hidden group fade-up">
+        <img src="${p.img}" class="h-56 w-full object-cover group-hover:scale-105 transition">
+        <div class="p-5">
+          <h3 class="font-bold text-lg mb-1">${p.title}</h3>
+          <p class="text-2xl font-extrabold text-indigo-600 mb-3">$${p.price.toLocaleString()}</p>
+          <div class="flex gap-4 text-sm text-slate-600">
+            <span>${p.beds} beds</span>
+            <span>${p.baths} baths</span>
+            <span>${p.sqft} sqft</span>
+          </div>
+          <button class="mt-4 w-full py-2 rounded-lg bg-slate-900 text-white hover:bg-indigo-600 transition">View Details</button>
+        </div>
+      </div>
+    `).join('');
+  }
+  renderListings(properties);
+
+  /* -------- scroll fade -------- */
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('show');
+    });
+  },{threshold:0.2});
+  document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+  /* -------- accordion -------- */
+  function toggleAccordion(btn){
+    const content = btn.nextElementSibling;
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', !expanded);
+    content.classList.toggle('hidden');
+    btn.querySelector('svg').classList.toggle('rotate-180');
+  }
+</script>
+</body>
+</html>
