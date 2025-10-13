@@ -30,6 +30,9 @@
     #mobile-menu.open {
       max-height: 300px;
     }
+    /* Modal animation helpers */
+    #propertyModal.is-open { opacity: 1; }
+    #propertyModal.is-open > div { transform: scale(1); opacity: 1; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900">
@@ -96,6 +99,27 @@
     </div>
   </div>
 </section>
+
+<!-- ========= PROPERTY MODAL ========= -->
+<div id="propertyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300">
+  <div id="modalContent" class="bg-white rounded-3xl shadow-2xl max-w-lg w-full m-4 relative transform scale-95 opacity-0 transition-all duration-300 ease-out overflow-hidden">
+    <button id="closeModal" class="absolute top-4 right-4 p-2 text-slate-500 hover:text-slate-900 transition" aria-label="Close modal">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <img id="modalImage" src="" class="h-64 w-full object-cover" alt="Property Image">
+    <div class="p-8">
+      <h3 id="modalTitle" class="text-2xl font-bold text-slate-900 mb-2">[Property Title]</h3>
+      <p id="modalPrice" class="text-3xl font-extrabold text-indigo-600 mb-4">$0</p>
+      <div id="modalStats" class="flex gap-6 text-slate-600 mb-6">
+        <!-- Stats will be injected here -->
+      </div>
+      <p class="text-slate-600 mb-6">Interested in this property? Contact one of our agents to schedule a viewing or get more information.</p>
+      <a href="about.html#contact" class="w-full block text-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">Request a viewing</a>
+    </div>
+  </div>
+  </div>
 
 <!-- ========= BLOG STRIP ========= -->
 <section id="blog" class="py-24 bg-slate-50">
@@ -264,12 +288,43 @@
             <span>${p.baths} baths</span>
             <span>${p.sqft} sqft</span>
           </div>
-          <button class="mt-4 w-full py-2 rounded-lg bg-slate-900 text-white hover:bg-indigo-600 transition">View Details</button>
+          <button onclick="openModal(${p.id})" class="mt-4 w-full py-2 rounded-lg bg-slate-900 text-white hover:bg-indigo-600 transition">View Details</button>
         </div>
       </div>
     `).join('');
   }
   renderListings(properties);
+
+  /* -------- modal -------- */
+  const propertyModal = document.getElementById('propertyModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalImage = document.getElementById('modalImage');
+  const modalPrice = document.getElementById('modalPrice');
+  const modalStats = document.getElementById('modalStats');
+  const closeModalBtn = document.getElementById('closeModal');
+
+  window.openModal = function(propertyId) {
+    const property = properties.find(p => p.id === propertyId);
+    if (!property) return;
+
+    modalTitle.textContent = property.title;
+    modalImage.src = property.img;
+    modalPrice.textContent = `$${property.price.toLocaleString()}`;
+    modalStats.innerHTML = `
+      <span class="font-semibold">${property.beds} beds</span>
+      <span class="font-semibold">${property.baths} baths</span>
+      <span class="font-semibold">${property.sqft.toLocaleString()} sqft</span>
+    `;
+    propertyModal.classList.remove('hidden');
+    setTimeout(() => { propertyModal.classList.add('is-open', 'flex'); }, 10);
+  }
+  function closeModal(){
+    propertyModal.classList.remove('is-open','flex');
+    setTimeout(()=>{ propertyModal.classList.add('hidden'); },300);
+  }
+  closeModalBtn.addEventListener('click', closeModal);
+  propertyModal.addEventListener('click', (e)=>{ if(e.target.id==='propertyModal'){ closeModal(); }});
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && propertyModal.classList.contains('is-open')) closeModal(); });
 
   /* -------- scroll fade -------- */
   const observer = new IntersectionObserver((entries)=>{
